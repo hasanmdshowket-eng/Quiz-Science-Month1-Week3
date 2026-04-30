@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 5 — Unit Quiz: Changes in Matter | 40 MCQs | May 2026</title>
+    <style>
+        :root {
+            --deep-navy: #030b1a;
+            --navy: #06142f;
+            --card-blue: #091e3d;
+            --border-blue: #15325c;
+            --bright-blue: #1d4ed8;
+            --accent-cyan: #38bdf8;
+            --glow-cyan: #7dd3fc;
+            --ice-white: #eaf2fc;
+            --white: #ffffff;
+            --text-primary: #dae5f5;
+            --text-secondary: #a3c0e0;
+            --text-muted: #6e93bb;
+            --gold: #f59e0b;
+            --correct: #22c55e;
+            --incorrect: #ef4444;
+            --warning: #fbbf24;
+            --font-main: 'Times New Roman', 'Times', 'Baskerville', 'Georgia', 'TH Sarabun New', 'Sarabun', serif;
+            --card-shadow: 0 4px 30px rgba(0,0,0,0.6), 0 0 0 1px rgba(56,189,248,0.06);
+            --card-hover-shadow: 0 6px 36px rgba(0,0,0,0.65), 0 0 0 1px rgba(56,189,248,0.13);
+            --glow-outer: rgba(56,189,248,0.18);
+            --glow-inner: rgba(125,211,252,0.3);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--deep-navy);
+            font-family: var(--font-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            letter-spacing: 0.015em;
+        }
+        /* ── Background Layers ── */
+        .bg-grid {
+            position: fixed; inset:0; pointer-events:none; z-index:0;
+            background-image: linear-gradient(rgba(56,189,248,0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(56,189,248,0.02) 1px, transparent 1px);
+            background-size: 52px 52px;
+            mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 35%, transparent 75%);
+        }
+        .bg-hex {
+            position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.025;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='42'%3E%3Cpath d='M24 0L48 12v18L24 42 0 30V12z' fill='none' stroke='%2338bdf8' stroke-width='1'/%3E%3C/svg%3E");
+            background-size: 48px 42px;
+        }
+        .bg-orbs { position:fixed; inset:0; pointer-events:none; z-index:0; }
+        .bg-orbs .orb {
+            position:absolute; border-radius:50%; filter:blur(70px); opacity:0.06;
+            animation: orbFloat 16s infinite ease-in-out;
+        }
+        .bg-orbs .orb:nth-child(1){ width:340px; height:340px; background:#38bdf8; top:-70px; left:-90px; animation-delay:0s; }
+        .bg-orbs .orb:nth-child(2){ width:280px; height:280px; background:#818cf8; bottom:-60px; right:-80px; animation-delay:-7s; }
+        .bg-orbs .orb:nth-child(3){ width:220px; height:220px; background:#38bdf8; top:45%; left:50%; animation-delay:-12s; opacity:0.04; }
+        @keyframes orbFloat {
+            0%,100%{ transform:translate(0,0) scale(1); }
+            25%{ transform:translate(35px,-25px) scale(1.08); }
+            50%{ transform:translate(-18px,20px) scale(0.94); }
+            75%{ transform:translate(-30px,-12px) scale(1.05); }
+        }
+        .float-particles { position:fixed; inset:0; pointer-events:none; z-index:0; }
+        .fp {
+            position:absolute; border-radius:50%; background:#7dd3fc; opacity:0;
+            animation: floatUp 10s infinite ease-in;
+        }
+        .fp:nth-child(1){ left:5%; width:3px; height:3px; animation-delay:0s; animation-duration:7.5s; }
+        .fp:nth-child(2){ left:15%; width:2px; height:2px; animation-delay:1.8s; animation-duration:9s; }
+        .fp:nth-child(3){ left:28%; width:4px; height:4px; animation-delay:3.2s; animation-duration:6.8s; }
+        .fp:nth-child(4){ left:42%; width:2px; height:2px; animation-delay:0.6s; animation-duration:8.3s; }
+        .fp:nth-child(5){ left:55%; width:3px; height:3px; animation-delay:4.5s; animation-duration:7.1s; }
+        .fp:nth-child(6){ left:65%; width:2px; height:2px; animation-delay:2.1s; animation-duration:9.4s; }
+        .fp:nth-child(7){ left:74%; width:4px; height:4px; animation-delay:5.5s; animation-duration:7.9s; }
+        .fp:nth-child(8){ left:84%; width:3px; height:3px; animation-delay:3.9s; animation-duration:8.7s; }
+        .fp:nth-child(9){ left:22%; width:2px; height:2px; animation-delay:1.2s; animation-duration:9.1s; }
+        .fp:nth-child(10){ left:48%; width:3px; height:3px; animation-delay:4.8s; animation-duration:7.3s; }
+        @keyframes floatUp {
+            0%{ transform:translateY(110vh) scale(0); opacity:0; }
+            12%{ opacity:0.65; }
+            35%{ opacity:0.4; }
+            65%{ opacity:0.12; }
+            100%{ transform:translateY(-12vh) scale(2); opacity:0; }
+        }
+
+        /* ── Main Wrapper ── */
+        .main-wrapper {
+            position:relative; z-index:1; max-width:1000px; margin:0 auto; padding:18px 20px 70px;
+        }
+
+        /* ── Topbar ── */
+        .topbar {
+            position:sticky; top:14px; z-index:200;
+            background: rgba(6,20,47,0.7); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+            border:1px solid rgba(56,189,248,0.18); border-radius:18px;
+            padding:14px 22px; display:flex; align-items:center; justify-content:space-between;
+            flex-wrap:wrap; gap:14px;
+            box-shadow: 0 8px 38px rgba(0,0,0,0.55), 0 0 50px var(--glow-outer);
+            margin-bottom:24px;
+        }
+        .topbar .brand { display:flex; align-items:center; gap:12px; }
+        .topbar .hex-icon {
+            width:42px; height:42px; background:linear-gradient(135deg,#38bdf8,#1d4ed8);
+            clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.3rem; color:#fff; flex-shrink:0; box-shadow:0 0 22px rgba(56,189,248,0.4);
+        }
+        .topbar .title { font-size:1.05rem; font-weight:700; letter-spacing:0.04em; color:var(--ice-white); }
+        .topbar .subtitle { font-size:0.68rem; letter-spacing:0.06em; color:var(--text-muted); text-transform:uppercase; }
+        .timer-area { display:flex; align-items:center; gap:14px; }
+        .timer-ring-wrap { position:relative; width:66px; height:66px; flex-shrink:0; }
+        .timer-ring-wrap svg { transform:rotate(-90deg); width:66px; height:66px; }
+        .ring-bg { fill:none; stroke:#1a3055; stroke-width:5; }
+        .ring-progress {
+            fill:none; stroke:#38bdf8; stroke-width:5; stroke-linecap:round;
+            transition: stroke-dashoffset 0.35s linear;
+            filter:drop-shadow(0 0 8px rgba(56,189,248,0.5));
+        }
+        .ring-progress.warning { stroke:#fbbf24; filter:drop-shadow(0 0 10px rgba(251,191,36,0.5)); }
+        .ring-progress.danger { stroke:#ef4444; filter:drop-shadow(0 0 14px rgba(239,68,68,0.6)); animation:pulseDanger 0.6s infinite alternate; }
+        @keyframes pulseDanger { from{filter:drop-shadow(0 0 10px rgba(239,68,68,0.5));} to{filter:drop-shadow(0 0 20px rgba(239,68,68,0.8));} }
+        .timer-display {
+            position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+            font-size:1.15rem; font-weight:700; letter-spacing:0.05em; color:#fff;
+        }
+        .timer-display.urgent { color:#ef4444; animation:pulseDanger 0.6s infinite alternate; }
+        .timer-label-sm { font-size:0.65rem; letter-spacing:0.07em; color:var(--text-muted); text-transform:uppercase; }
+        .btn-timer {
+            padding:9px 18px; border-radius:22px; border:2px solid rgba(56,189,248,0.5);
+            background:transparent; color:#38bdf8; cursor:pointer;
+            font-family:var(--font-main); font-size:0.82rem; font-weight:700; letter-spacing:0.04em;
+            transition: all 0.3s; white-space:nowrap;
+        }
+        .btn-timer:hover { background:rgba(56,189,248,0.1); border-color:#7dd3fc; box-shadow:0 0 20px rgba(56,189,248,0.25); }
+        .btn-timer:disabled { opacity:0.35; cursor:not-allowed; pointer-events:none; }
+        .timer-status-text { font-size:0.7rem; letter-spacing:0.05em; color:var(--text-muted); min-width:55px; text-align:center; }
+
+        /* ── Cards ── */
+        .section-card {
+            background:var(--card-blue); border:1px solid var(--border-blue);
+            border-radius:16px; padding:24px 26px; margin-bottom:20px;
+            box-shadow:var(--card-shadow); position:relative; overflow:hidden;
+            transition: all 0.4s;
+        }
+        .section-card:hover { border-color:rgba(56,189,248,0.3); box-shadow:var(--card-hover-shadow); }
+        .section-card::after {
+            content:''; position:absolute; top:0; left:25px; right:25px; height:1.5px;
+            background:linear-gradient(90deg,transparent,rgba(56,189,248,0.45),transparent);
+            pointer-events:none;
+        }
+        .section-card h2 {
+            font-size:1.3rem; font-weight:700; color:var(--ice-white); letter-spacing:0.04em;
+            margin-bottom:4px; display:flex; align-items:center; gap:10px; position:relative; z-index:1;
+        }
+        .section-card h2 .dot { width:9px; height:9px; border-radius:50%; background:#38bdf8; box-shadow:0 0 14px rgba(56,189,248,0.5); flex-shrink:0; }
+        .section-card .subnote { color:var(--text-muted); font-size:0.78rem; letter-spacing:0.04em; margin-bottom:12px; position:relative; z-index:1; }
+
+        /* ── MCQ Table ── */
+        .mcq-table {
+            width:100%; border-collapse:collapse; margin:12px 0; font-size:0.85rem;
+            border-radius:8px; overflow:visible; position:relative; z-index:1;
+        }
+        .mcq-table thead th {
+            background:#0c2547; color:#e2ecfa; padding:9px 8px; text-align:center;
+            font-weight:700; letter-spacing:0.04em; border-bottom:2px solid rgba(56,189,248,0.45);
+            font-size:0.75rem; text-transform:uppercase;
+        }
+        .mcq-table tbody td {
+            padding:8px 7px; border-bottom:1px solid rgba(255,255,255,0.05);
+            color:var(--text-primary); vertical-align:middle; text-align:center;
+        }
+        .mcq-table tbody td.question-cell {
+            text-align:left; font-size:0.82rem; max-width:280px;
+        }
+        .mcq-table input[type="radio"] {
+            accent-color:#38bdf8; transform:scale(1.2); cursor:pointer; margin:0 2px;
+        }
+        .mcq-table tbody tr { transition:background 0.3s; }
+        .mcq-table tbody tr:hover { background:rgba(56,189,248,0.04); }
+        .mcq-table .option-col { min-width:45px; }
+        .mcq-table .select-col { min-width:50px; }
+
+        /* ── Info Row ── */
+        .info-row { display:flex; gap:14px; flex-wrap:wrap; position:relative; z-index:1; }
+        .info-field { flex:1; min-width:130px; }
+        .info-field label { display:block; font-size:0.7rem; letter-spacing:0.06em; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px; font-weight:700; }
+        .info-field input {
+            width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(56,189,248,0.25);
+            background:rgba(10,22,40,0.7); color:#e2ecfa; font-family:var(--font-main); font-size:0.88rem;
+            letter-spacing:0.02em; transition:all 0.3s;
+        }
+        .info-field input:focus { outline:none; border-color:#38bdf8; box-shadow:0 0 14px rgba(56,189,248,0.2); }
+        .info-field input:disabled { opacity:0.65; cursor:not-allowed; }
+
+        /* ── Result Banner ── */
+        .result-banner {
+            display:none; background:rgba(6,20,47,0.8); backdrop-filter:blur(14px);
+            border:2px solid rgba(56,189,248,0.4); border-radius:18px; padding:26px;
+            margin-top:20px; text-align:center; box-shadow:0 0 45px var(--glow-outer);
+            animation:fadeSlideUp 0.5s ease; position:relative; z-index:1;
+        }
+        .result-banner.show { display:block; }
+        @keyframes fadeSlideUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+        .score-ring {
+            width:110px; height:110px; border-radius:50%; margin:0 auto 14px;
+            display:flex; align-items:center; justify-content:center;
+            font-size:2.2rem; font-weight:700; letter-spacing:0.04em;
+            border:5px solid #38bdf8; box-shadow:0 0 30px rgba(56,189,248,0.4);
+        }
+        .score-ring.excellent { border-color:#22c55e; box-shadow:0 0 35px rgba(34,197,94,0.5); color:#22c55e; }
+        .score-ring.good { border-color:#f59e0b; box-shadow:0 0 35px rgba(245,158,11,0.5); color:#f59e0b; }
+        .score-ring.needs-work { border-color:#ef4444; box-shadow:0 0 35px rgba(239,68,68,0.5); color:#ef4444; }
+        .btn-download {
+            display:inline-block; margin-top:14px; padding:12px 28px; border-radius:26px;
+            border:none; background:linear-gradient(135deg,#38bdf8,#1d4ed8); color:#fff;
+            font-family:var(--font-main); font-size:0.95rem; font-weight:700; letter-spacing:0.05em;
+            cursor:pointer; transition:all 0.3s; box-shadow:0 6px 24px rgba(56,189,248,0.4);
+            text-decoration:none;
+        }
+        .btn-download:hover { box-shadow:0 8px 30px rgba(56,189,248,0.55); transform:translateY(-2px); }
+        .btn-download:disabled { opacity:0.5; cursor:not-allowed; pointer-events:none; }
+
+        /* ── Chart ── */
+        .chart-container { display:flex; align-items:flex-end; gap:14px; height:150px; padding:8px 0; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
+        .chart-bar-group { display:flex; flex-direction:column; align-items:center; gap:5px; }
+        .chart-bar { width:48px; border-radius:6px 6px 0 0; transition:height 0.7s ease; box-shadow:0 0 16px rgba(56,189,248,0.25); }
+        .chart-label { font-size:0.66rem; color:var(--text-muted); letter-spacing:0.03em; text-align:center; max-width:60px; }
+        .chart-value { font-size:0.74rem; font-weight:700; color:#fff; }
+
+        .btn-submit {
+            display:block; width:100%; max-width:320px; margin:20px auto 0; padding:14px 28px;
+            border-radius:28px; border:none; background:linear-gradient(135deg,#38bdf8,#1d4ed8);
+            color:#fff; font-family:var(--font-main); font-size:1rem; font-weight:700; letter-spacing:0.04em;
+            cursor:pointer; transition:all 0.3s; box-shadow:0 6px 24px rgba(56,189,248,0.35);
+        }
+        .btn-submit:hover { box-shadow:0 8px 32px rgba(56,189,248,0.5); transform:translateY(-2px); }
+        .btn-submit:disabled { opacity:0.5; cursor:not-allowed; pointer-events:none; }
+
+        @media (max-width:700px) {
+            .topbar { flex-direction:column; align-items:stretch; gap:10px; }
+            .timer-area { justify-content:center; }
+            .mcq-table { font-size:0.7rem; }
+            .mcq-table thead th, .mcq-table tbody td { padding:5px 4px; }
+            .question-cell { max-width:160px; }
+            .chart-bar { width:36px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background layers -->
+    <div class="bg-grid"></div><div class="bg-hex"></div>
+    <div class="bg-orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+    <div class="float-particles">
+        <div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div>
+        <div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div>
+    </div>
+
+    <div class="main-wrapper">
+
+        <!-- Topbar -->
+        <div class="topbar" id="topbar">
+            <div class="brand">
+                <div class="hex-icon">⚛</div>
+                <div>
+                    <div class="title">Changes in Matter — Unit Quiz</div>
+                    <div class="subtitle">MAY 2026 · GRADE 5 · 40 MCQs · 25‑MINUTE EXAM</div>
+                </div>
+            </div>
+            <div class="timer-area">
+                <div class="timer-ring-wrap">
+                    <svg viewBox="0 0 66 66">
+                        <circle class="ring-bg" cx="33" cy="33" r="28"/>
+                        <circle class="ring-progress" id="ringProgress" cx="33" cy="33" r="28"
+                        stroke-dasharray="175.93" stroke-dashoffset="0"/>
+                    </svg>
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                </div>
+                <div>
+                    <div class="timer-label-sm">Exam Timer</div>
+                    <div class="timer-status-text" id="timerStatus">Ready</div>
+                </div>
+                <button class="btn-timer" id="btnStartTimer" onclick="startTimer()">▶ START EXAM</button>
+            </div>
+        </div>
+
+        <!-- Student Info -->
+        <div class="section-card" id="secInfo">
+            <h2><span class="dot"></span> Student Information / ข้อมูลนักเรียน</h2>
+            <div class="info-row">
+                <div class="info-field"><label>Name / ชื่อ</label><input type="text" id="studentName" placeholder="Full name..."></div>
+                <div class="info-field"><label>Class / ชั้น</label><input type="text" id="studentClass" placeholder="Grade 5 ___"></div>
+                <div class="info-field"><label>Date / วันที่</label><input type="text" id="studentDate" placeholder="DD Month 2026"></div>
+                <div class="info-field"><label>Teacher / ครู</label><input type="text" id="studentTeacher" placeholder="Teacher name"></div>
+            </div>
+        </div>
+
+        <!-- Section A: Vocabulary -->
+        <div class="section-card" id="secA">
+            <h2><span class="dot"></span> SECTION A — Vocabulary & Definitions <span style="font-size:0.72rem;color:var(--text-muted);">(Q1–Q8, 8 marks)</span></h2>
+            <p class="subnote">Choose the ONE best answer for each question.</p>
+            <table class="mcq-table">
+                <thead><tr><th>#</th><th>Question</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Select</th></tr></thead>
+                <tbody id="sectionA_tbody"></tbody>
+            </table>
+        </div>
+
+        <!-- Section B: Reversible Changes -->
+        <div class="section-card" id="secB">
+            <h2><span class="dot"></span> SECTION B — Reversible Changes <span style="font-size:0.72rem;color:var(--text-muted);">(Q9–Q16, 8 marks)</span></h2>
+            <p class="subnote">Focus: Melting, freezing, dissolving, evaporating, condensing.</p>
+            <table class="mcq-table">
+                <thead><tr><th>#</th><th>Question</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Select</th></tr></thead>
+                <tbody id="sectionB_tbody"></tbody>
+            </table>
+        </div>
+
+        <!-- Section C: Irreversible Changes -->
+        <div class="section-card" id="secC">
+            <h2><span class="dot"></span> SECTION C — Irreversible Changes <span style="font-size:0.72rem;color:var(--text-muted);">(Q17–Q24, 8 marks)</span></h2>
+            <p class="subnote">Focus: New substance, chemical change, signs of irreversible change.</p>
+            <table class="mcq-table">
+                <thead><tr><th>#</th><th>Question</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Select</th></tr></thead>
+                <tbody id="sectionC_tbody"></tbody>
+            </table>
+        </div>
+
+        <!-- Section D: Mixing & Separating -->
+        <div class="section-card" id="secD">
+            <h2><span class="dot"></span> SECTION D — Mixing & Separating <span style="font-size:0.72rem;color:var(--text-muted);">(Q25–Q32, 8 marks)</span></h2>
+            <p class="subnote">Focus: Mixtures, solutions, filtration, evaporation, sieving, magnetism.</p>
+            <table class="mcq-table">
+                <thead><tr><th>#</th><th>Question</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Select</th></tr></thead>
+                <tbody id="sectionD_tbody"></tbody>
+            </table>
+        </div>
+
+        <!-- Section E: Application & Scientific Thinking -->
+        <div class="section-card" id="secE">
+            <h2><span class="dot"></span> SECTION E — Application & Scientific Thinking <span style="font-size:0.72rem;color:var(--text-muted);">(Q33–Q40, 8 marks)</span></h2>
+            <p class="subnote">Real-world, CER-style reasoning, data analysis. Higher‑order questions.</p>
+            <table class="mcq-table">
+                <thead><tr><th>#</th><th>Question</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Select</th></tr></thead>
+                <tbody id="sectionE_tbody"></tbody>
+            </table>
+        </div>
+
+        <!-- Submit -->
+        <div class="section-card" style="text-align:center; padding:20px 26px;" id="secSubmit">
+            <button class="btn-submit" id="btnSubmitQuiz" onclick="submitQuiz()">
+                ✅ SUBMIT QUIZ & GENERATE REPORT
+            </button>
+            <p style="color:var(--text-muted);font-size:0.7rem;margin-top:6px;letter-spacing:0.04em;">
+                ⏱ Exam auto-submits when timer reaches 0:00 · A Word report will be downloaded automatically
+            </p>
+        </div>
+
+        <!-- Result Banner -->
+        <div class="result-banner" id="resultBanner">
+            <div class="score-ring" id="scoreRing">0/40</div>
+            <h3 id="resultTitle" style="letter-spacing:0.04em;"></h3>
+            <p id="resultSubtitle" style="color:var(--text-muted);margin-bottom:10px;"></p>
+            <div class="chart-container" id="resultChart">
+                <div class="chart-bar-group"><div class="chart-bar" id="barA" style="background:linear-gradient(180deg,#38bdf8,#1d4ed8);height:0px;"></div><div class="chart-label">A (8)</div><div class="chart-value" id="valA">0/8</div></div>
+                <div class="chart-bar-group"><div class="chart-bar" id="barB" style="background:linear-gradient(180deg,#818cf8,#4f46e5);height:0px;"></div><div class="chart-label">B (8)</div><div class="chart-value" id="valB">0/8</div></div>
+                <div class="chart-bar-group"><div class="chart-bar" id="barC" style="background:linear-gradient(180deg,#f59e0b,#b45309);height:0px;"></div><div class="chart-label">C (8)</div><div class="chart-value" id="valC">0/8</div></div>
+                <div class="chart-bar-group"><div class="chart-bar" id="barD" style="background:linear-gradient(180deg,#22c55e,#15803d);height:0px;"></div><div class="chart-label">D (8)</div><div class="chart-value" id="valD">0/8</div></div>
+                <div class="chart-bar-group"><div class="chart-bar" id="barE" style="background:linear-gradient(180deg,#f472b6,#be185d);height:0px;"></div><div class="chart-label">E (8)</div><div class="chart-value" id="valE">0/8</div></div>
+            </div>
+            <button class="btn-download" id="btnDownloadReport" onclick="downloadWordReport()">📥 DOWNLOAD WORD REPORT (.doc)</button>
+            <p style="color:var(--text-muted);font-size:0.68rem;margin-top:6px;">If download didn't start automatically, click above.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // ─── QUIZ DATA ────────────────────────────
+        const questions = [
+            // Section A (Q1-Q8)
+            {sec:'A', q:1, text:'Which word means a change that CAN be undone?', opts:['Chemical','Permanent','Reversible','Irreversible'], ans:'C'},
+            {sec:'A', q:2, text:"The Thai word 'ละลาย' in English means:", opts:['Melt','Dissolve','Evaporate','Freeze'], ans:'B'},
+            {sec:'A', q:3, text:'A _______ is a liquid in which a solid has dissolved.', opts:['Mixture','Solution','Substance','Particle'], ans:'B'},
+            {sec:'A', q:4, text:'Which process turns a liquid into a gas?', opts:['Freezing','Melting','Condensation','Evaporation'], ans:'D'},
+            {sec:'A', q:5, text:"The scientific word for 'rusting' describes a:", opts:['Reversible change','Physical change','Mixture','Chemical (irreversible) change'], ans:'D'},
+            {sec:'A', q:6, text:"'การกรอง' is the Thai term for which separation method?", opts:['Sieving','Filtration','Magnetism','Evaporation'], ans:'B'},
+            {sec:'A', q:7, text:'Which of these is NOT a sign of an irreversible change?', opts:['Colour change','Gas released','Change in shape only','Heat or light given off'], ans:'C'},
+            {sec:'A', q:8, text:'A mixture of two or more substances that have NOT formed a new substance is called a:', opts:['Solution only','Compound','Mixture','Chemical'], ans:'C'},
+            // Section B (Q9-Q16)
+            {sec:'B', q:9, text:'A student leaves an ice cube on a warm plate. What change happens?', opts:['Freezing','Melting','Evaporating','Burning'], ans:'B'},
+            {sec:'B', q:10, text:'Water vapour turning back into liquid water is called:', opts:['Evaporation','Melting','Condensation','Freezing'], ans:'C'},
+            {sec:'B', q:11, text:'Which of the following is a REVERSIBLE change?', opts:['Burning wood','Cooking rice','Dissolving sugar in water','Rusting iron'], ans:'C'},
+            {sec:'B', q:12, text:'When wet clothes dry in the sun, what process is happening?', opts:['Condensation','Evaporation','Filtration','Dissolving'], ans:'B'},
+            {sec:'B', q:13, text:'A scientist wants to show that dissolving salt in water is reversible. She should:', opts:['Taste the water','Freeze the water','Evaporate the water until the salt reappears','Filter the water'], ans:'C'},
+            {sec:'B', q:14, text:'If you freeze water and then melt it, the water:', opts:['Is gone forever','Becomes a new substance','Is the same as before (reversible)','Turns into a gas'], ans:'C'},
+            {sec:'B', q:15, text:'Which change is reversible AND involves heat being added?', opts:['Freezing water','Melting butter','Rusting','Burning paper'], ans:'B'},
+            {sec:'B', q:16, text:'Tam dissolves sugar in hot water to make Thai tea. Why is this reversible?', opts:['Because sugar is sweet','Because we can see the sugar','Because sugar can be recovered by evaporating the water','Because tea is a drink'], ans:'C'},
+            // Section C (Q17-Q24)
+            {sec:'C', q:17, text:'When vinegar and baking soda are mixed, bubbles form. This tells us:', opts:['Nothing is happening','Gas is being released – a new substance is formed','The mixture is cooling down','Salt is being made'], ans:'B'},
+            {sec:'C', q:18, text:'Which change is IRREVERSIBLE?', opts:['Ice melting','Water boiling','Paper burning','Salt dissolving'], ans:'C'},
+            {sec:'C', q:19, text:'A bicycle left outside turns orange-brown. This is:', opts:['Melting','Rusting (irreversible)','Dissolving','A reversible change'], ans:'B'},
+            {sec:'C', q:20, text:'Which of the following is a sign that a NEW substance has been made?', opts:['The water is warmer','A gas and a new colour appear','The object is wet','The liquid is clear'], ans:'B'},
+            {sec:'C', q:21, text:'Cooking an egg is irreversible because:', opts:['The egg is hot','The egg white changes into a new solid substance that cannot go back','Cooking uses fire','Eggs are food'], ans:'B'},
+            {sec:'C', q:22, text:'Which list shows ONLY irreversible changes?', opts:['Melting, freezing, burning','Burning, rusting, cooking','Dissolving, rusting, evaporating','Cooking, melting, condensing'], ans:'B'},
+            {sec:'C', q:23, text:'A candle is burning. Which statement is TRUE?', opts:['Only the wax is changing shape','A new substance (smoke/gas) is being made','The candle can be put back together','Nothing new is formed'], ans:'B'},
+            {sec:'C', q:24, text:'Why can rust NOT be turned back into iron easily?', opts:['Iron is too heavy','Rust is a new substance with different properties','Rust is red','Iron is magnetic'], ans:'B'},
+            // Section D (Q25-Q32)
+            {sec:'D', q:25, text:'Which separation method is BEST for separating sand from water?', opts:['Evaporation','Filtration','Magnetism','Sieving'], ans:'B'},
+            {sec:'D', q:26, text:'A student wants to recover salt from salt water. She should use:', opts:['Filtration','Sieving','Evaporation','Magnetism'], ans:'C'},
+            {sec:'D', q:27, text:'Iron filings are mixed with sand. The BEST way to separate them is:', opts:['Filtration','Evaporation','Using a magnet','Sieving'], ans:'C'},
+            {sec:'D', q:28, text:'To separate rice grains from small pebbles, use:', opts:['Magnetism','Sieving','Evaporation','Dissolving'], ans:'B'},
+            {sec:'D', q:29, text:'Which of the following is a MIXTURE?', opts:['Pure water','Salt water','Iron','Oxygen'], ans:'B'},
+            {sec:'D', q:30, text:'If two substances form a mixture, they:', opts:['Become a new substance','Can usually be separated again','Always form a gas','Cannot be separated'], ans:'B'},
+            {sec:'D', q:31, text:'A chef pours hot soup through a strainer to catch vegetables. This is an example of:', opts:['Evaporation','Filtration / sieving','Magnetism','Freezing'], ans:'B'},
+            {sec:'D', q:32, text:'Some muddy water looks brown. Which method would make it clearer?', opts:['Heating','Freezing','Filtration','Magnetism'], ans:'C'},
+            // Section E (Q33-Q40)
+            {sec:'E', q:33, text:'Study the table: [Change W: new smell; Change X: ice melted; Change Y: colour changed; Change Z: sugar dissolved]. Which TWO changes are irreversible?', opts:['W and X','X and Z','W and Y','Y and Z'], ans:'C'},
+            {sec:'E', q:34, text:'In Thailand, sea salt farms use the sun to evaporate sea water. This is an example of:', opts:['A chemical change','A reversible change (separation by evaporation)','An irreversible change','Filtration'], ans:'B'},
+            {sec:'E', q:35, text:'A student mixes flour and water and bakes it in an oven. The result is bread. Which is the BEST CER claim?', opts:['"Baking is a reversible change because we used water."','"Baking is irreversible because a new substance (bread) has formed."','"Baking is filtration."','"Baking is dissolving."'], ans:'B'},
+            {sec:'E', q:36, text:'Nam wants to separate a mixture of salt, sand, and iron filings. In what ORDER should she work?', opts:['Filter, then evaporate, then magnet','Magnet, then add water + filter, then evaporate','Evaporate, then magnet, then filter','Sieve, then evaporate, then filter'], ans:'B'},
+            {sec:'E', q:37, text:'Which of these Thai kitchen activities shows an IRREVERSIBLE change?', opts:['Melting coconut oil','Dissolving sugar in tea','Frying an egg','Freezing mango juice'], ans:'C'},
+            {sec:'E', q:38, text:"A student records: 'The liquid bubbled, turned green, and felt warm.' The BEST conclusion is:", opts:['A reversible change happened','Nothing changed','An irreversible (chemical) change happened','The liquid evaporated'], ans:'C'},
+            {sec:'E', q:39, text:'Which property helps MOST to tell if a change is irreversible?', opts:['The colour of the substance before the change','Whether a NEW substance has been formed','How cold the substance feels','How much substance there is'], ans:'B'},
+            {sec:'E', q:40, text:"Khun Ploy says: 'Dissolving sugar makes a new substance — so it is irreversible.' Why is she WRONG?", opts:['Sugar is always sweet','Sugar water can be cooled to get ice','Sugar can be recovered by evaporating the water — so dissolving is reversible','Dissolving is a chemical change'], ans:'C'}
+        ];
+
+        // ─── RENDER QUESTIONS ────────────────────
+        const sectionBodies = {
+            A: document.getElementById('sectionA_tbody'),
+            B: document.getElementById('sectionB_tbody'),
+            C: document.getElementById('sectionC_tbody'),
+            D: document.getElementById('sectionD_tbody'),
+            E: document.getElementById('sectionE_tbody')
+        };
+
+        questions.forEach(q => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${q.q}</td>
+                <td class="question-cell">${q.text}</td>
+                <td class="option-col">${q.opts[0]}</td>
+                <td class="option-col">${q.opts[1]}</td>
+                <td class="option-col">${q.opts[2]}</td>
+                <td class="option-col">${q.opts[3]}</td>
+                <td class="select-col">
+                    <input type="radio" name="q${q.q}" value="A"> A
+                    <input type="radio" name="q${q.q}" value="B"> B
+                    <input type="radio" name="q${q.q}" value="C"> C
+                    <input type="radio" name="q${q.q}" value="D"> D
+                </td>
+            `;
+            sectionBodies[q.sec].appendChild(row);
+        });
+
+        // ─── TIMER ──────────────────────────────
+        const TOTAL_SECONDS = 1500; // 25 minutes
+        let remaining = TOTAL_SECONDS;
+        let timerInterval = null;
+        let timerRunning = false;
+        let timerExpired = false;
+        let quizSubmitted = false;
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const ringProgress = document.getElementById('ringProgress');
+        const btnStartTimer = document.getElementById('btnStartTimer');
+        const CIRC = 175.93;
+
+        function fmtTime(s) {
+            const m = Math.floor(s/60);
+            const sec = s%60;
+            return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+        }
+
+        function updateTimerUI() {
+            timerDisplay.textContent = fmtTime(remaining);
+            const frac = remaining/TOTAL_SECONDS;
+            ringProgress.style.strokeDashoffset = CIRC * (1-frac);
+            ringProgress.classList.remove('warning','danger');
+            timerDisplay.classList.remove('urgent');
+            if(remaining <= 60) {
+                ringProgress.classList.add('danger');
+                timerDisplay.classList.add('urgent');
+                timerStatus.textContent = '⏰ HURRY!';
+            } else if(remaining <= 300) {
+                ringProgress.classList.add('warning');
+                timerStatus.textContent = '⚠ Warning';
+            } else if(timerRunning) {
+                timerStatus.textContent = 'In Progress';
+            }
+            if(remaining<=0) {
+                timerStatus.textContent = '⏰ TIME UP';
+                timerDisplay.classList.add('urgent');
+            }
+        }
+
+        function startTimer() {
+            if(timerRunning || timerExpired || quizSubmitted) return;
+            timerRunning = true;
+            btnStartTimer.disabled = true;
+            btnStartTimer.textContent = '⏳ RUNNING';
+            timerStatus.textContent = 'In Progress';
+            updateTimerUI();
+            timerInterval = setInterval(() => {
+                remaining--;
+                updateTimerUI();
+                if(remaining <= 0) {
+                    clearInterval(timerInterval);
+                    timerRunning = false;
+                    timerExpired = true;
+                    timerStatus.textContent = '⏰ TIME UP';
+                    btnStartTimer.textContent = '⏰ EXPIRED';
+                    btnStartTimer.disabled = true;
+                    if(!quizSubmitted) submitQuiz(true);
+                }
+            }, 1000);
+        }
+
+        // ─── GRADING ────────────────────────────
+        function gradeQuiz() {
+            let total = 0;
+            const answers = {};
+            const details = [];
+            questions.forEach(q => {
+                const name = 'q'+q.q;
+                const selected = document.querySelector(`input[name="${name}"]:checked`);
+                const chosen = selected ? selected.value : '';
+                const correct = chosen === q.ans;
+                if(correct) total++;
+                answers[name] = chosen;
+                details.push({q:q.q, sec:q.sec, correct, chosen : chosen||'(blank)', correctAns:q.ans});
+            });
+            return {total, details, max:40};
+        }
+
+        function getSectionScores(details) {
+            const secs = {A:0, B:0, C:0, D:0, E:0};
+            details.forEach(d => {
+                if(d.correct) secs[d.sec]++;
+            });
+            return secs;
+        }
+
+        // ─── SUBMIT QUIZ ────────────────────────
+        function submitQuiz(isAuto=false) {
+            if(quizSubmitted) return;
+            quizSubmitted = true;
+            if(timerRunning) { clearInterval(timerInterval); timerRunning = false; }
+            btnStartTimer.disabled = true;
+            btnStartTimer.textContent = '⏹ DONE';
+            timerStatus.textContent = isAuto ? '⏰ Auto-Submitted' : '✓ Submitted';
+            document.getElementById('btnSubmitQuiz').disabled = true;
+            document.getElementById('btnSubmitQuiz').textContent = '✓ QUIZ SUBMITTED';
+
+            // Disable all inputs
+            document.querySelectorAll('input[type="radio"], input[type="text"]').forEach(el => el.disabled = true);
+
+            const result = gradeQuiz();
+            const secScores = getSectionScores(result.details);
+
+            // Store globally for Word report
+            window._quizResults = {
+                total: result.total,
+                max: result.max,
+                details: result.details,
+                secScores,
+                studentName: document.getElementById('studentName').value || '(not provided)',
+                studentClass: document.getElementById('studentClass').value || '(not provided)',
+                studentDate: document.getElementById('studentDate').value || '(not provided)',
+                studentTeacher: document.getElementById('studentTeacher').value || '(not provided)',
+                isAuto,
+                timestamp: new Date().toLocaleString()
+            };
+
+            // Show results
+            displayResults(result.total, result.max, secScores);
+
+            // Auto-download Word report
+            setTimeout(() => { downloadWordReport(); }, 700);
+        }
+
+        function displayResults(total, max, secScores) {
+            const banner = document.getElementById('resultBanner');
+            const scoreRing = document.getElementById('scoreRing');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultSubtitle = document.getElementById('resultSubtitle');
+            banner.classList.add('show');
+            scoreRing.textContent = total+'/'+max;
+            scoreRing.classList.remove('excellent','good','needs-work');
+            const pct = Math.round((total/max)*100);
+            if(pct>=90){ scoreRing.classList.add('excellent'); resultTitle.textContent='🌟 Outstanding! Mastery of Matter!'; }
+            else if(pct>=75){ scoreRing.classList.add('good'); resultTitle.textContent='👍 Great Job! Strong Understanding.'; }
+            else if(pct>=50){ scoreRing.classList.add('good'); resultTitle.textContent='📖 Good Effort! Review Needed.'; }
+            else { scoreRing.classList.add('needs-work'); resultTitle.textContent='💪 Keep Practicing! You Can Improve.'; }
+            resultSubtitle.textContent = `You scored ${total} out of ${max} (${pct}%). ${pct>=75?'Well done!':'Focus on the topics you missed.'}`;
+
+            // Animate bars
+            const maxHeights = {A:125, B:125, C:125, D:125, E:125};
+            setTimeout(()=>{
+                document.getElementById('barA').style.height = (secScores.A/8*maxHeights.A)+'px';
+                document.getElementById('barB').style.height = (secScores.B/8*maxHeights.B)+'px';
+                document.getElementById('barC').style.height = (secScores.C/8*maxHeights.C)+'px';
+                document.getElementById('barD').style.height = (secScores.D/8*maxHeights.D)+'px';
+                document.getElementById('barE').style.height = (secScores.E/8*maxHeights.E)+'px';
+                document.getElementById('valA').textContent = secScores.A+'/8';
+                document.getElementById('valB').textContent = secScores.B+'/8';
+                document.getElementById('valC').textContent = secScores.C+'/8';
+                document.getElementById('valD').textContent = secScores.D+'/8';
+                document.getElementById('valE').textContent = secScores.E+'/8';
+            },200);
+            banner.scrollIntoView({behavior:'smooth', block:'center'});
+        }
+
+        // ─── WORD REPORT ─────────────────────────
+        function downloadWordReport() {
+            if(!window._quizResults) return;
+            const r = window._quizResults;
+            const pct = Math.round((r.total/r.max)*100);
+            const docHTML = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8"><title>Quiz Report</title>
+        <style>
+            @page { size:A4; margin:2cm; }
+            body { font-family:'Times New Roman',Times,serif; font-size:12pt; color:#111827; line-height:1.7; }
+            h1 { font-size:16pt; color:#0b1a3b; border-bottom:3px solid #2563eb; padding-bottom:4px; text-align:center; }
+            h2 { font-size:13pt; color:#1a3f82; margin-top:18px; border-bottom:1px solid #ccc; }
+            table { width:100%; border-collapse:collapse; margin:10px 0; }
+            th { background:#e8f0fe; padding:8px; border:1px solid #bbb; font-weight:bold; }
+            td { padding:7px; border:1px solid #ccc; }
+            .correct { color:#22c55e; font-weight:bold; }
+            .incorrect { color:#ef4444; font-weight:bold; }
+            .score-box { display:inline-block; padding:6px 18px; border-radius:20px; font-weight:bold; font-size:14pt; margin:8px 0; }
+            .excellent{background:#d4edda;color:#155724;border:2px solid #22c55e;}
+            .good{background:#fff3cd;color:#856404;border:2px solid #f59e0b;}
+            .needs-work{background:#fce4e4;color:#721c24;border:2px solid #ef4444;}
+            .bar-wrap{display:inline-block;width:180px;height:12px;background:#e5e7eb;border-radius:6px;margin:0 6px;vertical-align:middle;}
+            .bar-fill{height:12px;border-radius:6px;background:#2563eb;}
+        </style></head>
+        <body>
+            <h1>📋 GRADE 5 BILINGUAL SCIENCE — UNIT QUIZ REPORT</h1>
+            <p style="text-align:center;">Changes in Matter · 40 MCQs · May 2026 · NGSS 5-PS1-4</p>
+            <p><strong>Student:</strong> ${escapeHTML(r.studentName)} &nbsp;|&nbsp; <strong>Class:</strong> ${escapeHTML(r.studentClass)} &nbsp;|&nbsp; <strong>Date:</strong> ${escapeHTML(r.studentDate)} &nbsp;|&nbsp; <strong>Teacher:</strong> ${escapeHTML(r.studentTeacher)}</p>
+            <p><strong>Submission:</strong> ${r.isAuto?'⏰ Auto-submitted (timer expired)':'✅ Manual submission'} &nbsp;|&nbsp; <strong>Timestamp:</strong> ${r.timestamp}</p>
+
+            <h2>Overall Score</h2>
+            <p style="font-size:15pt;font-weight:bold;">Total: ${r.total} / 40 (${pct}%)</p>
+            <span class="score-box ${pct>=90?'excellent':pct>=75?'good':'needs-work'}">${pct>=90?'🌟 OUTSTANDING':pct>=75?'👍 GOOD':'💪 NEEDS WORK'}</span>
+
+            <h2>Section Breakdown</h2>
+            <table>
+                <tr><th>Section</th><th>Correct</th><th>Max</th><th>%</th><th>Visual</th></tr>
+                <tr><td>A: Vocabulary</td><td>${r.secScores.A}</td><td>8</td><td>${Math.round(r.secScores.A/8*100)}%</td><td><span class="bar-wrap"><span class="bar-fill" style="width:${Math.round(r.secScores.A/8*100)}%;"></span></span></td></tr>
+                <tr><td>B: Reversible</td><td>${r.secScores.B}</td><td>8</td><td>${Math.round(r.secScores.B/8*100)}%</td><td><span class="bar-wrap"><span class="bar-fill" style="width:${Math.round(r.secScores.B/8*100)}%;"></span></span></td></tr>
+                <tr><td>C: Irreversible</td><td>${r.secScores.C}</td><td>8</td><td>${Math.round(r.secScores.C/8*100)}%</td><td><span class="bar-wrap"><span class="bar-fill" style="width:${Math.round(r.secScores.C/8*100)}%;"></span></span></td></tr>
+                <tr><td>D: Mixing</td><td>${r.secScores.D}</td><td>8</td><td>${Math.round(r.secScores.D/8*100)}%</td><td><span class="bar-wrap"><span class="bar-fill" style="width:${Math.round(r.secScores.D/8*100)}%;"></span></span></td></tr>
+                <tr><td>E: Application</td><td>${r.secScores.E}</td><td>8</td><td>${Math.round(r.secScores.E/8*100)}%</td><td><span class="bar-wrap"><span class="bar-fill" style="width:${Math.round(r.secScores.E/8*100)}%;"></span></span></td></tr>
+            </table>
+
+            <h2>Detailed Answers</h2>
+            <table>
+                <tr><th>Q#</th><th>Section</th><th>Your Answer</th><th>Correct</th><th>Result</th></tr>
+                ${r.details.map(d=>`<tr><td>${d.q}</td><td>${d.sec}</td><td>${d.chosen}</td><td>${d.correctAns}</td><td class="${d.correct?'correct':'incorrect'}">${d.correct?'✓':'✗'}</td></tr>`).join('')}
+            </table>
+
+            <h2>Teacher Feedback</h2>
+            <p><strong>Strengths:</strong> ________________________________________________________</p>
+            <p><strong>Areas to improve:</strong> ________________________________________________</p>
+            <p><strong>Next Steps:</strong> ____________________________________________________</p>
+            <p>Signature: __________________ &nbsp;&nbsp; Date: ______________</p>
+            <p style="margin-top:30px;font-size:9pt;color:#666;text-align:center;">Generated automatically · ${r.timestamp}</p>
+        </body></html>`;
+
+            const blob = new Blob(['\ufeff'+docHTML], {type:'application/msword'});
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            const safeName = (r.studentName || 'Student').replace(/[^a-zA-Z0-9ก-๙\s]/g,'').trim() || 'Student';
+            link.download = `Quiz_ChangesMatter_${safeName}_${new Date().toISOString().slice(0,10)}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function escapeHTML(str) {
+            if(!str) return '';
+            return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+        // Init
+        ringProgress.style.strokeDasharray = CIRC;
+        ringProgress.style.strokeDashoffset = '0';
+        updateTimerUI();
+
+        // Entrance animation
+        document.addEventListener('DOMContentLoaded',()=>{
+            const cards = document.querySelectorAll('.section-card');
+            cards.forEach((c,i)=>{
+                c.style.opacity='0'; c.style.transform='translateY(14px)';
+                c.style.transition='opacity 0.5s ease, transform 0.5s ease';
+                setTimeout(()=>{c.style.opacity='1';c.style.transform='translateY(0)';},60*i);
+            });
+        });
+    </script>
+</body>
+</html>
